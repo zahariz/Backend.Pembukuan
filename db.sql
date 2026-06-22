@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS gown_production
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE gown_production;
+
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer VARCHAR(255) NOT NULL,
+  description TEXT,
+  qty INT DEFAULT 1,
+  soldQty INT DEFAULT 0,
+  dateIn DATE NOT NULL,
+  deadline DATE,
+  tailor VARCHAR(255),
+  notes TEXT,
+  beres1Date DATE NULL,
+  payetDate DATE NULL,
+  beres2Date DATE NULL,
+  aplikasiDate DATE NULL,
+  kirimDate DATE NULL,
+  createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE transaksi (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  orderId INT NOT NULL,
+  date DATE NOT NULL,
+  qty INT DEFAULT 1,
+  noResi VARCHAR(255),
+  notes TEXT,
+  createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (orderId) REFERENCES orders(id) ON DELETE CASCADE
+);
+
+CREATE TABLE activation (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255),
+  serial VARCHAR(255),
+  activatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
+);

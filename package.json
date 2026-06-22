@@ -1,0 +1,14 @@
+{
+  "name": "gown-production-api",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.5",
+    "dotenv": "^16.0.0",
+    "hono": "^4.0.0",
+    "mysql2": "^3.0.0"
+  }
+}
