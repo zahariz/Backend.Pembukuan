@@ -13,7 +13,7 @@ const app = new Hono();
 app.use('*', cors());
 app.use('*', logger());
 
-app.get('/', (c) => c.json({ message: 'Gown Production API' }));
+app.get('/', (c) => c.json({ message: 'Backend Pembukuan App API' }));
 
 app.route('/api/orders', orders);
 app.route('/api/transaksi', transaksi);
