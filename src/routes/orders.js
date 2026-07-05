@@ -28,10 +28,10 @@ orders.get('/:id', async (c) => {
 orders.post('/', async (c) => {
   const body = await c.req.json();
   const [result] = await pool.query(
-    `INSERT INTO orders (customer, description, qty, soldQty, dateIn, deadline, tailor, notes)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO orders (customer, description, qty, soldQty, dateIn, deadline, tailor, notes, notes2, notes3)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [body.customer, body.description, body.qty ?? 1, body.soldQty ?? 0,
-     body.dateIn, body.deadline, body.tailor, body.notes]
+     body.dateIn, body.deadline, body.tailor, body.notes, body.notes2, body.notes3]
   );
   const [rows] = await pool.query('SELECT * FROM orders WHERE id = ?', [result.insertId]);
   return c.json(rows[0], 201);
@@ -44,7 +44,7 @@ orders.put('/:id', async (c) => {
   const values = [];
   const allowed = [
     'customer', 'description', 'qty', 'soldQty', 'dateIn', 'deadline',
-    'tailor', 'notes', 'beres1Date', 'payetDate', 'beres2Date',
+    'tailor', 'notes', 'notes2', 'notes3', 'beres1Date', 'payetDate', 'beres2Date',
     'aplikasiDate', 'kirimDate'
   ];
   for (const key of allowed) {

@@ -16,10 +16,10 @@ importRoute.post('/', async (c) => {
 
     for (const order of ordersData) {
       await connection.query(
-        `INSERT INTO orders (id, customer, description, qty, soldQty, dateIn, deadline, tailor, notes, beres1Date, payetDate, beres2Date, aplikasiDate, kirimDate, createdAt, updatedAt)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO orders (id, customer, description, qty, soldQty, dateIn, deadline, tailor, notes, notes2, notes3, beres1Date, payetDate, beres2Date, aplikasiDate, kirimDate, createdAt, updatedAt)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [order.id, order.customer, order.description, order.qty ?? 1, order.soldQty ?? 0,
-         order.dateIn, order.deadline, order.tailor, order.notes,
+         order.dateIn, order.deadline, order.tailor, order.notes, order.notes2, order.notes3,
          order.beres1Date, order.payetDate, order.beres2Date, order.aplikasiDate, order.kirimDate,
          order.createdAt || new Date().toISOString().slice(0, 19).replace('T', ' '),
          order.updatedAt || new Date().toISOString().slice(0, 19).replace('T', ' ')]

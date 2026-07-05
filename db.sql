@@ -13,6 +13,8 @@ CREATE TABLE orders (
   deadline DATE,
   tailor VARCHAR(255),
   notes TEXT,
+  notes2 TEXT,
+  notes3 TEXT,
   beres1Date DATE NULL,
   payetDate DATE NULL,
   beres2Date DATE NULL,
